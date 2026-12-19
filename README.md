@@ -1,14 +1,15 @@
 # FlowBubble (release builds)
 
-Built files of the FlowBubble chat widget: one zero-dependency vanilla JS file (about 17 KB gzipped) that adds a chatbox to any page and talks to a FLOWAPP webhook. The widget renders inside a Shadow DOM, so the host page's CSS can't break it.
+Built files of the FlowBubble chat widget: one zero-dependency vanilla JS file (about 18 KB gzipped) that adds a chatbox to any page and talks to a FLOWAPP webhook. The widget renders inside a Shadow DOM, so the host page's CSS can't break it.
 
 ## Files
 
 | File | Use |
 |---|---|
-| `flowbubble.v0.5.0.js` | Versioned build. Cache it long-term (`Cache-Control: public, max-age=31536000, immutable`). |
+| `flowbubble.v0.6.0.js` | Versioned build. Cache it long-term (`Cache-Control: public, max-age=31536000, immutable`). |
 | `flowbubble.min.js` | The latest build, same content. Use a short cache time if you serve it. |
-| `flowbubble.v0.4.2.js` | The previous version (no Home screen, cover or avatar image). |
+| `flowbubble.v0.5.0.js` | The previous version (`data-guest-form="required"` shows the form before chatting instead of a sheet on the first message). |
+| `flowbubble.v0.4.2.js` | An older version (no Home screen, cover or avatar image). |
 | `flowbubble.v0.4.1.js` | An older version (does not tell staff when the visitor closes the page). |
 | `flowbubble.v0.4.0.js` | An older version (no name and version under the chat). |
 | `flowbubble.v0.3.1.js` | An older version (no staff relay). |
@@ -18,10 +19,10 @@ Built files of the FlowBubble chat widget: one zero-dependency vanilla JS file (
 
 Each version is also a [GitHub release](../../releases) with the files attached.
 
-SRI hash of `flowbubble.v0.5.0.js`:
+SRI hash of `flowbubble.v0.6.0.js`:
 
 ```
-sha384-g0ucaCUPreVJqtdUvhme/z3TtdvzvnYLpqsT2P8itA0q/4T1A8aay5ZfK99nC+A9
+sha384-E/Np10o05g1pAbbgItoFQGJxz18aA2TjkBYFtxpi9FfWvpwhy8yi3yWLjqUgE1j/
 ```
 
 ## Example
@@ -33,7 +34,7 @@ The [`example/`](example) folder has two pages you can open without a backend. A
 | Page | Shows |
 |---|---|
 | [`example/index.html`](example/index.html) | A playground: change the options (language, text, tooltip, Home screen, cover, avatar, links, accent color, position, theme, guest form, your own webhook), see the widget reload with them, and copy the embed code. The options are kept in the URL, so a setup can be shared as a link. The page itself is in English and Vietnamese. |
-| [`example/guest-form.html`](example/guest-form.html) | The pre-chat guest form (`data-guest-form="required"`) and the `guest_required` gate. |
+| [`example/guest-form.html`](example/guest-form.html) | The guest sheet (`data-guest-form="required"`): the visitor's first message asks for their details, and the `guest_required` gate. |
 
 ```sh
 git clone https://github.com/flixmee/flowbubble-dist.git
@@ -48,8 +49,8 @@ npx serve .        # or: python3 -m http.server 8000
 
 ```html
 <script
-  src="https://your-cdn.com/flowbubble.v0.5.0.js"
-  integrity="sha384-g0ucaCUPreVJqtdUvhme/z3TtdvzvnYLpqsT2P8itA0q/4T1A8aay5ZfK99nC+A9"
+  src="https://your-cdn.com/flowbubble.v0.6.0.js"
+  integrity="sha384-E/Np10o05g1pAbbgItoFQGJxz18aA2TjkBYFtxpi9FfWvpwhy8yi3yWLjqUgE1j/"
   crossorigin="anonymous"
   data-webhook="https://your-flowapp-host/api/automation-webhooks/<automation-id>"
   data-title="Support"
@@ -69,7 +70,7 @@ You can also create the script element yourself, for example from a tag manager 
 <script>
 (function () {
   var s = document.createElement('script');
-  s.src = 'https://your-cdn.com/flowbubble.v0.5.0.js';
+  s.src = 'https://your-cdn.com/flowbubble.v0.6.0.js';
   s.dataset.webhook = 'https://your-flowapp-host/api/automation-webhooks/<automation-id>';
   s.dataset.title = 'Support';
   s.dataset.greeting = 'Hi! How can I help you today?';
@@ -109,7 +110,7 @@ You can also create the script element yourself, for example from a tag manager 
 | `data-open` | `false` | Open the panel on load. |
 | `data-lang` | browser language | `en` or `vi`: the language of the widget's own text. Also sent as `lang`. See [Languages](#languages). |
 | `data-z-index` | `2147483000` | |
-| `data-guest-form` | `off` | `required` shows a pre-chat form (name and phone required, email optional, consent checkbox). Chat stays locked until it is submitted. |
+| `data-guest-form` | `off` | Asks for the visitor's details (name and phone required, email optional, consent checkbox) before a message reaches the server. `required`: the visitor types freely, and their first message opens a sheet that slides up from the bottom; the message waits in the thread and is sent once they submit. Closing the sheet leaves it as not sent, with Retry. `upfront`: the form sits in the thread before chatting and the composer stays hidden until it is sent (the behavior of `required` before v0.6.0). |
 | `data-consent-text` | "I agree that my name and contact details are stored…" | Consent label. The default follows the language. The text is stored with the lead. |
 
 You can also set `window.FlowBubbleConfig = { webhook: "...", ... }` before the script loads. `data-*` attributes take precedence over it.
@@ -133,7 +134,7 @@ FlowBubble.setAvatar("https://example.com/logo.png"); // header and Home avatar;
 FlowBubble.setCover("https://example.com/team.jpg");  // Home screen cover; "" goes back to the chat icon
 const off = FlowBubble.on("reply", ({ text, options, sessionId }) => {});
 FlowBubble.on("quickreply", ({ text, index }) => {}); // a quick-reply chip was clicked
-// events: ready, open, close, register, send, reply, quickreply, error, reset
+// events: ready, open, close, guestform (the guest sheet opened), register, send, reply, quickreply, error, reset
 ```
 
 ### Quick replies

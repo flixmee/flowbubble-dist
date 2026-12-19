@@ -10,7 +10,8 @@
   <main>
     <h1>Guest form example</h1>
     <p class="lead">
-      With <code>guestForm</code> set to <code>required</code> (<code>data-guest-form="required"</code> on a script tag), visitors fill in their name and phone number before they can chat.
+      With <code>guestForm</code> set to <code>required</code> (<code>data-guest-form="required"</code> on a script tag), visitors can type right away.
+      Their first message waits in the thread while a sheet slides up for their name and phone number, and it is sent as soon as they submit.
       This page uses the mock backend, so the details stay in your browser.
       Back to the <a href="index.html">basic example</a>.
     </p>
@@ -36,7 +37,12 @@
     <p>
       The form is only the visitor-facing half. Your backend has to enforce it: it answers chat messages with
       <code>403 { "status": "error", "error": "guest_required" }</code> until the session has registered. When the
-      widget gets that answer, it shows the form again and resends the message afterwards.
+      widget gets that answer, it opens the sheet again and resends the message afterwards. Close the sheet instead
+      and the message stays as not sent, with a Retry button that opens the sheet again.
+    </p>
+    <p>
+      To ask before the visitor can type at all, use <code>upfront</code> instead: the form then sits in the thread and
+      the message box stays hidden until it is sent.
     </p>
     <p>
       Submit the form, then press <code>reset()</code>: the widget starts a new session and registers the same guest
@@ -45,6 +51,7 @@
 
     <div class="buttons">
       <button type="button" onclick="FlowBubble.open()">open()</button>
+      <button type="button" onclick="FlowBubble.send('What are your prices?')">send(…)</button>
       <button type="button" onclick="FlowBubble.reset()">reset()</button>
     </div>
     <p>Events from <code>FlowBubble.on(…)</code>, newest first:</p>
@@ -63,7 +70,7 @@
       s.src = '../flowbubble.min.js';
       s.dataset.webhook = 'https://mock.flowbubble.invalid/webhook';
       s.dataset.title = 'Support';
-      s.dataset.greeting = 'Thanks! How can I help you today?';
+      s.dataset.greeting = 'Hi! How can I help you today?';
       s.dataset.suggestions = 'Pricing|Contact|Opening hours';
       s.dataset.guestForm = 'required';
       s.dataset.consentText = 'I agree that my details are stored so the team can contact me.';
