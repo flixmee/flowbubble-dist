@@ -2,11 +2,11 @@
 // and prints the matching embed code. Example pages only, not part of the widget.
 (function () {
   var WIDGET_SRC = '../flowbubble.min.js';
-  var SNIPPET_SRC = 'https://your-cdn.com/flowbubble.v0.4.2.js';
+  var SNIPPET_SRC = 'https://your-cdn.com/flowbubble.v0.5.0.js';
   var SNIPPET_WEBHOOK = 'https://your-flowapp-host/api/automation-webhooks/<automation-id>';
 
   // The widget's own defaults. The embed code leaves out options that still have these values.
-  // The five text options are empty by default: the widget then uses the text of its language.
+  // The text options are empty by default: the widget then uses the text of its language.
   var WIDGET_DEFAULTS = {
     lang: 'auto',
     title: '',
@@ -15,6 +15,12 @@
     tooltip: '',
     placeholder: '',
     suggestions: '',
+    home: 'on',
+    homeTitle: '',
+    homeText: '',
+    links: '',
+    cover: '',
+    avatar: '',
     accent: '#6C5CE7',
     position: 'right',
     theme: 'auto',
@@ -25,7 +31,7 @@
     contentType: 'json'
   };
   var KEYS = Object.keys(WIDGET_DEFAULTS).concat('webhook');
-  var CHECKBOXES = { open: ['true', 'false'], typewriter: ['true', 'false'], guestForm: ['required', 'off'] };
+  var CHECKBOXES = { home: ['on', 'off'], open: ['true', 'false'], typewriter: ['true', 'false'], guestForm: ['required', 'off'] };
 
   // Page text, and the widget's built-in text per language (shown as placeholders in the form).
   var PAGE = {
@@ -45,7 +51,17 @@
       tooltipHint: 'A bubble above the chat button while the chat is closed. Empty: no tooltip.',
       placeholder: 'Input placeholder',
       suggestions: 'Suggestions',
-      suggestionsHint: 'Up to 6 chips, separated by <code>|</code>.',
+      suggestionsHint: 'Up to 6 chips, separated by <code>|</code>. Also listed on the Home screen.',
+      homeScreen: 'Home screen',
+      home: 'Show a Home screen before the chat',
+      homeTitle: 'Heading',
+      homeText: 'Text',
+      links: 'Links',
+      linksHint: 'Up to 6, as <code>Label=https://…</code> separated by <code>|</code>. They open in a new tab.',
+      cover: 'Cover image URL',
+      coverHint: 'Behind the heading, tinted with the accent color. Empty: a big chat icon.',
+      avatar: 'Avatar image URL',
+      avatarHint: 'The round image in the header and on the Home screen. Empty: the first letter of the title.',
       look: 'Look',
       accent: 'Accent color',
       accentPick: 'Pick accent color',
@@ -91,6 +107,8 @@
         subtitle: 'Typically replies instantly',
         greeting: 'Hi! How can I help you today?',
         placeholder: 'Type a message…',
+        homeTitle: 'Hi there! 👋',
+        homeText: 'AI chat powered by our team – how can we help you?',
         consentText: 'I agree that my name and contact details are stored so the team can contact me about my request.'
       }
     },
@@ -110,7 +128,17 @@
       tooltipHint: 'Bong bóng hiện phía trên nút chat khi khung chat đang đóng. Để trống: không hiện.',
       placeholder: 'Gợi ý trong ô nhập',
       suggestions: 'Gợi ý câu hỏi',
-      suggestionsHint: 'Tối đa 6 nút, cách nhau bằng <code>|</code>.',
+      suggestionsHint: 'Tối đa 6 nút, cách nhau bằng <code>|</code>. Cũng hiện trên màn hình chính.',
+      homeScreen: 'Màn hình chính',
+      home: 'Hiện màn hình chính trước khung chat',
+      homeTitle: 'Tiêu đề',
+      homeText: 'Lời giới thiệu',
+      links: 'Liên kết',
+      linksHint: 'Tối đa 6, dạng <code>Tên=https://…</code>, cách nhau bằng <code>|</code>. Mở trong thẻ mới.',
+      cover: 'URL ảnh bìa',
+      coverHint: 'Nằm sau tiêu đề, phủ màu chủ đạo. Để trống: biểu tượng chat lớn.',
+      avatar: 'URL ảnh đại diện',
+      avatarHint: 'Ảnh tròn ở đầu khung chat và trên màn hình chính. Để trống: chữ cái đầu của tiêu đề.',
       look: 'Giao diện',
       accent: 'Màu chủ đạo',
       accentPick: 'Chọn màu chủ đạo',
@@ -156,6 +184,8 @@
         subtitle: 'Thường trả lời ngay',
         greeting: 'Xin chào! Tôi có thể giúp gì cho bạn hôm nay?',
         placeholder: 'Nhập tin nhắn…',
+        homeTitle: 'Xin chào! 👋',
+        homeText: 'Trợ lý AI của chúng tôi luôn sẵn sàng – bạn cần giúp gì?',
         consentText: 'Tôi đồng ý cho lưu họ tên và thông tin liên hệ của tôi để đội ngũ liên hệ về yêu cầu của tôi.'
       }
     }

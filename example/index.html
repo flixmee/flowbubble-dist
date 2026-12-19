@@ -39,7 +39,20 @@
         </fieldset>
 
         <fieldset>
+          <legend data-i18n="homeScreen">Home screen</legend>
+          <label class="check"><input type="checkbox" name="home"> <span data-i18n="home">Show a Home screen before the chat</span></label>
+          <label class="field"><span data-i18n="homeTitle">Heading</span><input type="text" name="homeTitle" maxlength="80"></label>
+          <label class="field"><span data-i18n="homeText">Text</span><input type="text" name="homeText" maxlength="200"></label>
+          <label class="field"><span data-i18n="links">Links</span><input type="text" name="links" spellcheck="false">
+            <small data-i18n-html="linksHint"></small></label>
+          <label class="field"><span data-i18n="cover">Cover image URL</span><input type="url" name="cover" spellcheck="false">
+            <small data-i18n="coverHint"></small></label>
+        </fieldset>
+
+        <fieldset>
           <legend data-i18n="look">Look</legend>
+          <label class="field"><span data-i18n="avatar">Avatar image URL</span><input type="url" name="avatar" spellcheck="false">
+            <small data-i18n="avatarHint"></small></label>
           <div class="field">
             <label class="label" for="accent-text" data-i18n="accent">Accent color</label>
             <div class="color">
